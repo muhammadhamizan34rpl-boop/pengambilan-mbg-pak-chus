@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Pengambilan MBG | Makan Bergizi Gratis</title>
+    <meta name="description" content="Platform terpadu untuk sistem pengambilan Makan Bergizi Gratis (MBG) bagi siswa. Cepat, tepat, dan transparan.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Script untuk fitur Kamera QR Scanner -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <span>MBG</span>Connect
+        </div>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#cara-ambil">Cara Pengambilan</a></li>
+            <li><a href="#menu">Menu Hari Ini</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn btn-secondary" id="loginBtn">Masuk</button>
+            <button class="btn btn-primary" id="openScannerBtn"><i class="fa-solid fa-qrcode"></i> Scan QR</button>
+            <button class="btn btn-secondary" id="downloadDataBtn" style="background: var(--warning); color: white; border: none;" title="Unduh Data Scan"><i class="fa-solid fa-file-excel"></i> Laporan</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-check-circle"></i> Sistem Terintegrasi Nasional</div>
+            <h1>Pengambilan MBG <span>Lebih Mudah</span> & Cerdas</h1>
+            <p>Pantau menu bergizi harian, scan QR code untuk mengambil jatah makan, dan pastikan nutrisi anak bangsa terpenuhi dengan sistem kami yang transparan.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='#cara-ambil'">Pelajari Sistem</button>
+                <button class="btn btn-secondary"><i class="fa-solid fa-circle-play"></i> Cara Kerja</button>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <!-- Glassmorphism Card for Mockup -->
+            <div class="scanner-card glass">
+                <h3><i class="fa-solid fa-expand"></i> Scan QR Siswa</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Arahkan kamera ke QR Code ID Card Siswa</p>
+                
+                <div class="qr-placeholder">
+                    <div class="qr-line"></div>
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+
+                <div class="student-info">
+                    <h3>Ahmad Budi Santoso</h3>
+                    <p>NISN: 0092837465</p>
+                    <p>SDN 01 Nusantara</p>
+                    <div class="status-badge status-belum" id="status-badge">
+                        <i class="fa-solid fa-clock"></i> Belum Diambil
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="cara-ambil" class="features">
+        <div class="section-title">
+            <h2>Alur Pengambilan <span style="color: var(--primary);">MBG</span></h2>
+            <p>Tiga langkah mudah memastikan makanan sehat sampai ke tangan siswa</p>
+        </div>
+        
+        <div class="grid">
+            <div class="feature-card glass">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-id-card"></i>
+                </div>
+                <h3>1. Siapkan ID Card</h3>
+                <p>Siswa atau wali murid menyiapkan ID Card khusus MBG yang dilengkapi dengan QR Code unik.</p>
+            </div>
+            
+            <div class="feature-card glass">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <h3>2. Scan di Titik Bagi</h3>
+                <p>Petugas katering atau guru akan melakukan scan QR Code menggunakan aplikasi MBG Connect.</p>
+            </div>
+            
+            <div class="feature-card glass">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+                <h3>3. Terima Makanan</h3>
+                <p>Sistem akan memverifikasi data. Setelah hijau, siswa dapat menerima paket Makan Bergizi Gratis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="section-title">
+            <h2>Jadwal Menu <span style="color: var(--primary);">Bergizi</span></h2>
+            <p>Variasi menu harian yang dirancang khusus oleh ahli gizi untuk anak-anak</p>
+        </div>
+        
+        <div class="menu-tabs" id="dayTabs">
+            <button class="tab-btn active" data-day="1">Senin</button>
+            <button class="tab-btn" data-day="2">Selasa</button>
+            <button class="tab-btn" data-day="3">Rabu</button>
+            <button class="tab-btn" data-day="4">Kamis</button>
+            <button class="tab-btn" data-day="5">Jumat</button>
+        </div>
+
+        <div class="menu-container glass" id="menuContainer">
+            <!-- Menu content will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3><i class="fa-solid fa-seedling" style="color: var(--primary);"></i> MBGConnect</h3>
+            <p>Mendukung program pemerintah dalam mendistribusikan Makan Bergizi Gratis (MBG) secara transparan dan efisien untuk generasi emas Indonesia.</p>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Platform Pengambilan MBG. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn">&times;</span>
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-user-circle" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h2>Masuk ke Akun</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Silakan masuk menggunakan NISN atau NIP Anda.</p>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">NISN / NIP</label>
+                    <input type="text" id="username" placeholder="Contoh: 0092837465" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Kata Sandi</label>
+                    <input type="password" id="password" placeholder="Masukkan kata sandi" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div id="scannerModal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px; text-align: center;">
+            <span class="close-btn" id="closeScanner">&times;</span>
+            <h2>Scan QR Code Siswa</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Arahkan kamera ke QR Code yang ada di ID Card.</p>
+            
+            <!-- Tempat kamera akan muncul -->
+            <div id="reader" style="width: 100%; border-radius: 15px; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--primary);"></div>
+            
+            <!-- Pesan Sukses -->
+            <div id="scanResult" style="padding: 1rem; border-radius: 10px; background: #d1fae5; display: none;">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-check-circle"></i> Berhasil Diambil!</h3>
+                <p>Data tersimpan ke Spreadsheet.</p>
+                <strong id="resultNisn" style="font-size: 1.2rem; color: var(--dark);"></strong>
+            </div>
+            
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+                <i class="fa-solid fa-lock"></i> Terkoneksi langsung ke Google Sheets.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
